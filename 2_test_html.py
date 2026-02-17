@@ -26,7 +26,7 @@ def authenticate_gmail():
     return creds
 
 def create_message_html(sender, to, subject, html_content):
-    message = MIMEText(html_content, "html")  # 👈 Tipo HTML
+    message = MIMEText(html_content, "html")  # Tipo HTML
     message['to'] = to
     message['from'] = sender
     message['subject'] = subject
@@ -36,10 +36,10 @@ def create_message_html(sender, to, subject, html_content):
 def send_message(service, user_id, message):
     try:
         sent_message = service.users().messages().send(userId=user_id, body=message).execute()
-        print(f"✅ Mensaje enviado. ID: {sent_message['id']}")
+        print(f"Mensaje enviado. ID: {sent_message['id']}")
         return sent_message
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 if __name__ == '__main__':
     creds = authenticate_gmail()
