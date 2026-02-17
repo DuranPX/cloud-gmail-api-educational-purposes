@@ -57,10 +57,10 @@ def create_message(sender, to, subject, message_text):
 def send_message(service, user_id, message):
     try:
         sent_message = service.users().messages().send(userId=user_id, body=message).execute()
-        print(f"✅ Mensaje enviado. ID: {sent_message['id']}")
+        print(f"Mensaje enviado. ID: {sent_message['id']}")
         return sent_message
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 if __name__ == '__main__':
     creds = authenticate_gmail()
@@ -68,6 +68,7 @@ if __name__ == '__main__':
     app.run(debug=True)
     
     """
+    (don't pay attention about this)
     mensaje = create_message(
         sender="put here your email",
         to="put here the email",
